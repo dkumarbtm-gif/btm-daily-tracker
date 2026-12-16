@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deepak's work tracker</title>
+<meta name="claude:search" content="A personal daily work log and task tracker. It shows days worked and tasks done, what is planned next and what is waiting on someone, one continuous timeline of every working day tagged by project, and a card for each project. Looks like a clean light work dashboard with white cards, coloured status labels and a vertical activity timeline; opened from its local logger it also has a form to add tasks and a publish button.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Design references (Pinterest): layout from https://www.pinterest.com/pin/901212575457198352/ (My Day Dashboard UI);
+     daily log from https://www.pinterest.com/pin/65583738317249752/ (Activity Timeline). System only; no content copied. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f7,#101317);--card:light-dark(#ffffff,#181c22);--line:light-dark(#e4e7ec,#2a3039);
+--ink:light-dark(#161a20,#e9ecf0);--mute:light-dark(#5f6774,#9aa3af);--soft:light-dark(#f7f8fa,#1e232a);
+--acc:light-dark(#2b59e8,#7d9cff);--acc-bg:light-dark(#eaf0ff,#1c2541);
+--done:light-dark(#157a3c,#5fd08c);--done-bg:light-dark(#e6f5ec,#16301f);
+--prog:light-dark(#2b59e8,#8aa6ff);--prog-bg:light-dark(#eaf0ff,#1c2541);
+--plan:light-dark(#4a5260,#b3bac5);--plan-bg:light-dark(#eef0f3,#262b33);
+--wait:light-dark(#9a5700,#f0b45a);--wait-bg:light-dark(#fff3df,#33270f);
+--bad:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+h1{font:600 clamp(30px,4.2vw,44px)/1.08 "Source Serif 4",Georgia,serif;margin:4px 0 8px}
+h2{font-size:17px;font-weight:600;margin:0 0 12px}
+h3{font-size:15px;font-weight:600;margin:0}
+.hello{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hello p{margin:0;color:var(--mute);max-width:68ch}
+.date{font-size:14px;color:var(--mute)}
+.upd{font-size:14px;color:var(--mute);text-align:end}
+.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:600}
+.stat span{font-size:14px;color:var(--mute)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task p{margin:0;flex:1}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:2px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pill{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap;flex:none}
+.done{color:var(--done);background:var(--done-bg)}.progress{color:var(--prog);background:var(--prog-bg)}
+.planned{color:var(--plan);background:var(--plan-bg)}.waiting{color:var(--wait);background:var(--wait-bg)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.head small{color:var(--mute);font-size:14px}
+.tl{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid var(--line)}
+.day{position:relative;padding:0 0 18px}
+.day::before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--acc)}
+.day>div{font-size:14px;color:var(--mute);margin-bottom:6px}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.day li{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.day li p{margin:0}
+.side{display:flex;gap:6px;align-items:center}
+.del{font:inherit;font-size:13px;color:var(--bad);background:none;border:1px solid var(--line);border-radius:8px;min-height:32px;padding:2px 10px;cursor:pointer}
+.month{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.month:first-child{border-top:0;margin-top:0}
+.month summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;list-style-position:outside}
+.month summary span{font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}
+.month .tl{margin-top:6px}
+.prof{text-align:center}
+.av{width:72px;height:72px;border-radius:50%;margin:4px auto 10px;display:grid;place-items:center;font-weight:600;font-size:24px;color:#fff;background:var(--acc)}
+.prof p{margin:2px 0;color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.kv div{background:var(--soft);border-radius:10px;padding:8px;font-size:13px;color:var(--mute)}
+.kv b{display:block;color:var(--ink);font-size:14px}
+.nx{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.nx:first-of-type{border-top:0}
+.nx p{margin:0;font-size:15px}
+.nx small{display:block;color:var(--mute);font-size:13px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar i{display:block;height:10px;border-radius:5px}
+.bar em{font-style:normal;color:var(--mute);text-align:end}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--acc-bg);color:var(--acc)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#q{flex:1 1 220px}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.pc p{margin:8px 0;color:var(--mute);font-size:15px}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:14px}
+.pc dt{color:var(--mute)}.pc dd{margin:0}
+.empty{color:var(--mute)}
+.logger{border-color:var(--acc)}
+.logger form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.logger label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.logger .wide{grid-column:1/-1}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--acc);cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:var(--card);color:var(--acc)}
+.btn:disabled{opacity:.6;cursor:wait}
+#msg{font-size:14px;color:var(--mute)}
+#msg.err{color:var(--bad)}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.logger form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.upd{text-align:start}.logger form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card hello">
+    <div>
+      <div class="date" id="today"></div>
+      <h1 id="title">Deepak's work tracker</h1>
+      <p id="sum"></p>
+    </div>
+    <div class="upd" id="upd"></div>
+  </section>
+
+  <section class="card logger" id="logger" hidden style="margin-top:16px">
+    <div class="head"><h2>Add a task</h2><small id="pend"></small></div>
+    <form id="add">
+      <label>Date<input type="date" id="f-date" required></label>
+      <label>Project<select id="f-proj"></select></label>
+      <label>Status<select id="f-stat">
+        <option value="done">Done</option><option value="progress">In progress</option>
+        <option value="planned">Planned</option><option value="waiting">Waiting</option></select></label>
+      <label>Add to<select id="f-to"><option value="log">Daily log</option><option value="next">Up next</option></select></label>
+      <label class="wide">What you did or plan to do<input id="f-text" type="text" maxlength="200" required placeholder="For example: Prospect research on regional banks"></label>
+      <label class="wide" id="who-wrap" hidden>Waiting on<input id="f-who" type="text" maxlength="60" placeholder="For example: Prashant"></label>
+      <label class="wide" id="np-wrap" hidden>New project name<input id="f-np" type="text" maxlength="40" placeholder="For example: Vendor templates"></label>
+      <div class="btns">
+        <button class="btn" type="submit">Add task</button>
+        <button class="btn ghost" type="button" id="pub">Publish online</button>
+        <span id="msg" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="t-overview" data-v="overview">Overview</button>
+    <button role="tab" id="t-log" data-v="log">Daily log</button>
+    <button role="tab" id="t-projects" data-v="projects">Projects</button>
+  </nav>
+
+  <section id="v-overview" class="grid">
+    <div class="col">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div class="head"><h2 id="lt">Latest day</h2><small id="lc"></small></div>
+        <div id="latest"></div>
+      </div>
+      <div class="card">
+        <div class="head"><h2>All work so far</h2><small id="hc"></small></div>
+        <div id="hist"></div>
+      </div>
+    </div>
+    <aside class="col">
+      <div class="card prof" id="prof"></div>
+      <div class="card"><h2>Up next</h2><div id="next"></div></div>
+      <div class="card"><h2>Waiting on</h2><div id="wait"></div></div>
+      <div class="card"><h2>Tasks done by project</h2><div id="bars"></div></div>
+    </aside>
+  </section>
+
+  <section id="v-log" hidden>
+    <div class="filters" id="chips"></div>
+    <div class="filters"><label for="q" class="tag">Search</label><input id="q" type="search" placeholder="Search tasks, for example Apollo or Anupam"></div>
+    <div class="card" id="log"></div>
+  </section>
+
+  <section id="v-projects" hidden>
+    <div class="projects" id="plist"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+{
+let D = window.TRACKER || {person:{}, projects:[], next:[], days:[]};
+let LOCAL = false;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cols = ['#2b59e8','#0e9f6e','#c2410c','#7c3aed','#0891b2','#be185d','#ca8a04','#4f46e5','#dc2626','#64748b','#059669','#9333ea'];
+const label = {done:'Done', progress:'In progress', planned:'Planned', waiting:'Waiting'};
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const fmt = (s, o) => pd(s).toLocaleDateString('en-GB', o || {weekday:'short', day:'numeric', month:'short'});
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const istToday = () => { try { return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata'}).format(new Date()); } catch (e) { return ymd(new Date()); } };
+const MONTHLY_FROM = '2027-01-01';
+let P = {}, days = [], all = [], fp = 'all';
+const pill = s => `<span class="pill ${esc(s)}">${esc(label[s] || s)}</span>`;
+const ptag = id => { const p = P[id] || {name:id, c:'#888'}; return `<span class="tag"><i class="dot" style="background:${p.c}"></i>${esc(p.name)}</span>`; };
+const delBtn = (kind, date, i) => LOCAL ? `<button class="del" data-kind="${kind}" data-date="${esc(date)}" data-i="${i}" aria-label="Remove this task">Remove</button>` : '';
+
+const dayHTML = d => `<div class="day"><div>${esc(fmt(d.date, {weekday:'long', day:'numeric', month:'short', year:'numeric'}))}</div><ul>${d.items.map(it =>
+  `<li><div class="head">${ptag(it.p)}<span class="side">${pill(it.s)}${delBtn('log', d.date, it._i)}</span></div><p>${esc(it.t)}</p></li>`).join('')}</ul></div>`;
+
+// Until January 2027 everything is one straight timeline. From January, each month is its own section and past months start collapsed.
+const timeline = list => {
+  if (!list.length) return '<p class="empty">No tasks match.</p>';
+  const today = istToday();
+  if (today < MONTHLY_FROM) return `<div class="tl">${list.map(dayHTML).join('')}</div>`;
+  const g = []; list.forEach(d => { const k = d.date.slice(0, 7); const l = g[g.length - 1]; if (l && l.k === k) l.d.push(d); else g.push({k, d:[d]}); });
+  return g.map(x => { const n = x.d.reduce((a, d) => a + d.items.length, 0);
+    return `<details class="month"${x.k === today.slice(0, 7) ? ' open' : ''}><summary>${esc(fmt(x.k + '-01', {month:'long', year:'numeric'}))}<span>${x.d.length} days, ${n} tasks</span></summary><div class="tl">${x.d.map(dayHTML).join('')}</div></details>`; }).join('');
+};
+
+const render = () => {
+  P = {}; D.projects.forEach((p, i) => P[p.id] = {...p, c: cols[i % cols.length]});
+  days = D.days.map(d => ({...d, items: d.items.map((it, i) => ({...it, _i:i}))})).sort((a, b) => a.date < b.date ? 1 : -1);
+  all = days.flatMap(d => d.items.map(it => ({...it, date:d.date})));
+  const doneN = all.filter(i => i.s === 'done').length, waitN = D.next.filter(n => n.s === 'waiting').length, todayS = istToday();
+
+  $('#today').textContent = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  $('#sum').textContent = `${D.person.role || ''}, ${D.person.company || ''}. ${days.length} working days since ${D.person.since ? fmt(D.person.since, {day:'numeric', month:'short', year:'numeric'}) : ''}: ${doneN} tasks done, ${D.next.length} up next, ${waitN} waiting on someone.`;
+  $('#upd').textContent = D.updated ? 'Last updated ' + D.updated : '';
+  $('#stats').innerHTML = [[days.length, 'Days worked'], [doneN, 'Tasks done'], [D.projects.length, 'Projects'], [D.next.length, 'Up next']]
+    .map(([n, t]) => `<div class="card stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+
+  const L = days[0];
+  if (L) {
+    $('#lt').textContent = L.date === todayS ? 'Today' : 'Latest day: ' + fmt(L.date, {weekday:'long', day:'numeric', month:'short'});
+    $('#lc').textContent = L.items.length + (L.items.length === 1 ? ' task' : ' tasks');
+    $('#latest').innerHTML = (L.date !== todayS ? '<p class="empty">Nothing logged for today yet. Showing the latest day.</p>' : '') +
+      L.items.map(it => `<div class="task"><p>${ptag(it.p)}<br>${esc(it.t)}</p>${pill(it.s)}</div>`).join('');
+  }
+  $('#hc').textContent = `${days.length} days, ${all.length} tasks`;
+  $('#hist').innerHTML = timeline(days);
+
+  const p0 = D.person;
+  $('#prof').innerHTML = `<div class="av">${esc(p0.initials)}</div><h3>${esc(p0.name)}</h3><p>${esc(p0.role)}</p><p>${esc(p0.company)}</p>
+    <div class="kv"><div><b>${p0.since ? esc(fmt(p0.since, {day:'numeric', month:'short'})) : ''}</b>Started</div><div><b>${esc(days.length)}</b>Days logged</div></div>`;
+  const nxRow = (n, i) => `<div class="nx"><div style="flex:1"><p>${esc(n.t)}</p><small>${esc((P[n.p] || {}).name || n.p)}${n.who ? ' · waiting on ' + esc(n.who) : ''}</small></div><span class="side">${pill(n.s)}${delBtn('next', '', i)}</span></div>`;
+  const nx = D.next.map((n, i) => ({n, i}));
+  $('#next').innerHTML = nx.filter(x => x.n.s !== 'waiting').map(x => nxRow(x.n, x.i)).join('') || '<p class="empty">Nothing planned.</p>';
+  $('#wait').innerHTML = nx.filter(x => x.n.s === 'waiting').map(x => nxRow(x.n, x.i)).join('') || '<p class="empty">Nothing waiting.</p>';
+
+  const per = D.projects.map(p => ({p, n: all.filter(i => i.p === p.id && i.s === 'done').length})).sort((a, b) => b.n - a.n);
+  const max = Math.max(1, ...per.map(x => x.n));
+  $('#bars').innerHTML = per.map(x => `<div class="bar"><span>${esc(x.p.name)}</span><i style="width:${(x.n / max * 100).toFixed(1)}%;background:${P[x.p.id].c}"></i><em>${x.n}</em></div>`).join('');
+
+  $('#chips').innerHTML = `<button class="chip" data-p="all" aria-pressed="${fp === 'all'}">All projects</button>` +
+    D.projects.map(p => `<button class="chip" data-p="${esc(p.id)}" aria-pressed="${fp === p.id}"><i class="dot" style="background:${P[p.id].c}"></i>${esc(p.name)}</button>`).join('');
+  renderLog();
+
+  $('#plist').innerHTML = D.projects.map(p => {
+    const its = all.filter(i => i.p === p.id), last = its.map(i => i.date).sort().pop();
+    return `<article class="card pc"><div class="head"><h3><span class="tag" style="font-size:15px;color:var(--ink)"><i class="dot" style="background:${P[p.id].c}"></i>${esc(p.name)}</span></h3><span class="pill ${/live|done|delivered/i.test(p.status) ? 'done' : /progress/i.test(p.status) ? 'progress' : 'planned'}">${esc(p.status)}</span></div>
+    <p>${esc(p.about)}</p><dl><dt>Started</dt><dd>${p.started ? esc(fmt(p.started, {day:'numeric', month:'short', year:'numeric'})) : ''}</dd>
+    <dt>Tasks done</dt><dd>${its.filter(i => i.s === 'done').length}</dd><dt>Last worked</dt><dd>${last ? esc(fmt(last)) : 'None yet'}</dd>
+    ${p.link ? `<dt>Link</dt><dd><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.replace(/^https?:\/\//, ''))}</a></dd>` : ''}</dl></article>`;
+  }).join('');
+
+  if (LOCAL) {
+    const sel = $('#f-proj'), cur = sel.value;
+    sel.innerHTML = D.projects.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') + '<option value="__new">New project…</option>';
+    if (cur) sel.value = cur;
+  }
+};
+
+const renderLog = () => {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = days.map(d => ({...d, items: d.items.filter(it => (fp === 'all' || it.p === fp) && (!q || (it.t + ' ' + ((P[it.p] || {}).name || '')).toLowerCase().includes(q)))})).filter(d => d.items.length);
+  $('#log').innerHTML = timeline(list);
+};
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fp = b.dataset.p;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderLog(); });
+$('#q').addEventListener('input', renderLog);
+
+const views = ['overview', 'log', 'projects'];
+const show = () => { const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  views.forEach(x => { $('#v-' + x).hidden = x !== v; $('#t-' + x).setAttribute('aria-selected', x === v); }); };
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.v; });
+addEventListener('hashchange', show);
+
+// Local logger: only when this page is opened from the logger on Deepak's Mac (the online copy is read-only).
+const msg = (t, err) => { const m = $('#msg'); m.textContent = t; m.className = err ? 'err' : ''; };
+const api = async (path, body) => {
+  const r = await fetch(path, {method: body ? 'POST' : 'GET', headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Something went wrong');
+  return j;
+};
+const pending = j => { $('#pend').textContent = j.unpublished == null ? 'Not connected to GitHub yet' : j.unpublished ? 'Changes not published yet' : 'Everything is published'; };
+const setup = async () => {
+  try { const j = await api('/api/data'); D = j.data; LOCAL = true; pending(j); } catch (e) { LOCAL = false; }
+  $('#logger').hidden = !LOCAL;
+  if (LOCAL) $('#f-date').value = istToday();
+  render(); show();
+};
+$('#f-stat').addEventListener('change', () => { $('#who-wrap').hidden = $('#f-stat').value !== 'waiting'; });
+$('#f-proj').addEventListener('change', () => { $('#np-wrap').hidden = $('#f-proj').value !== '__new'; });
+$('#add').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = {date: $('#f-date').value, p: $('#f-proj').value, s: $('#f-stat').value, to: $('#f-to').value,
+    t: $('#f-text').value.trim(), who: $('#f-who').value.trim(), newProject: $('#f-np').value.trim()};
+  if (!body.t) return msg('Write what you did first.', true);
+  try { const j = await api('/api/add', body); D = j.data; pending(j); render(); $('#f-text').value = ''; $('#f-who').value = ''; $('#f-np').value = ''; $('#np-wrap').hidden = true;
+    msg('Added. Click Publish online when you are ready.'); $('#f-text').focus(); }
+  catch (err) { msg(err.message, true); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.del'); if (!b || !LOCAL) return;
+  try { const j = await api('/api/remove', {kind: b.dataset.kind, date: b.dataset.date, i: Number(b.dataset.i)}); D = j.data; pending(j); render();
+    msg('Removed. Publish online to update the website.'); }
+  catch (err) { msg(err.message, true); }
+});
+$('#pub').addEventListener('click', async () => {
+  const b = $('#pub'); b.disabled = true; msg('Publishing…');
+  try { const j = await api('/api/publish', {}); pending(j); msg(j.message || 'Published.'); }
+  catch (err) { msg(err.message, true); }
+  b.disabled = false;
+});
+setup();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Only the web page and its data go to GitHub.
+*
+!index.html
+!data.js
+!.gitignore
+!.nojekyll
