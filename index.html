@@ -212,7 +212,7 @@ const render = () => {
   all = days.flatMap(d => d.items.map(it => ({...it, date:d.date})));
   const doneN = all.filter(i => i.s === 'done').length, waitN = D.next.filter(n => n.s === 'waiting').length, todayS = istToday();
 
-  $('#today').textContent = new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  $('#today').textContent = fmt(todayS, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   $('#sum').textContent = `${D.person.role || ''}, ${D.person.company || ''}. ${days.length} working days since ${D.person.since ? fmt(D.person.since, {day:'numeric', month:'short', year:'numeric'}) : ''}: ${doneN} tasks done, ${D.next.length} up next, ${waitN} waiting on someone.`;
   $('#upd').textContent = D.updated ? 'Last updated ' + D.updated : '';
   $('#stats').innerHTML = [[days.length, 'Days worked'], [doneN, 'Tasks done'], [D.projects.length, 'Projects'], [D.next.length, 'Up next']]
@@ -284,7 +284,8 @@ const api = async (path, body) => {
 };
 const pending = j => { $('#pend').textContent = j.unpublished == null ? 'Not connected to GitHub yet' : j.unpublished ? 'Changes not published yet' : 'Everything is published'; };
 const setup = async () => {
-  try { const j = await api('/api/data'); D = j.data; LOCAL = true; pending(j); } catch (e) { LOCAL = false; }
+  const onMac = ['127.0.0.1', 'localhost'].includes(location.hostname);
+  if (onMac) { try { const j = await api('/api/data'); D = j.data; LOCAL = true; pending(j); } catch (e) { LOCAL = false; } }
   $('#logger').hidden = !LOCAL;
   if (LOCAL) $('#f-date').value = istToday();
   render(); show();
