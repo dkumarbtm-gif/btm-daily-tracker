@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-16 21:05",
+  "updated": "2026-12-18 00:04",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -18,7 +18,7 @@ window.TRACKER = {
   "next": [
     {"p":"outreach","t":"Client emails: the rest of the client list","s":"progress"},
     {"p":"website","t":"Website reviews with Nitin and Ashish, and feedback to the vendor","s":"progress"},
-    {"p":"it","t":"Upload the Growth Desk and HR app folders from the old PC","s":"planned"},
+    {"p":"it","t":"Upload the Growth Desk and HR app folders from the old PC","s":"progress"},
     {"p":"hr","t":"Go live: Azure test site, real services and a security test","s":"planned"},
     {"p":"linkedin","t":"Approve and schedule January posts for BTM, BTM Outsourcing and Anupam","s":"progress"},
     {"p":"growth","t":"Send portal invites to Anupam, Nitin and Rajendra","s":"waiting","who":"Deepak's go-ahead"},
@@ -169,6 +169,13 @@ window.TRACKER = {
       {"p":"it","t":"Set BTM projects up on the new Mac","s":"done"},
       {"p":"it","t":"Set up this daily work tracker for the team","s":"done"},
       {"p":"email","t":"Email Studio on the Mac, with set sending times","s":"progress"}
+    ]},
+    { "date": "2026-12-17", "items": [
+      {"p":"outreach","t":"Sending emails to clients","s":"progress"},
+      {"p":"growth","t":"Set up the full Sales Desk on the Mac","s":"done"},
+      {"p":"growth","t":"Reviewed Apollo plan and credit usage","s":"done"},
+      {"p":"website","t":"Reviewed the BTM Financial website","s":"done"},
+      {"p":"it","t":"Moved more project files to the Mac; tracker now updates nightly","s":"done"}
     ]}
   ]
 };
