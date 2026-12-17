@@ -7,7 +7,7 @@ window.TRACKER = {
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
     {"id":"email","name":"Email Studio","about":"HTML email and greetings tool with festival templates and video","status":"Live","started":"2026-11-18","link":"https://btm-growth-desk.vercel.app/greetings"},
-    {"id":"poc","name":"Staffing POC","about":"Offshore recruitment and staffing proof of concept, researched for Anupam","status":"Delivered","started":"2026-11-16","link":""},
+    {"id":"poc","name":"Staffing POC","about":"Offshore recruitment and staffing proof of concept, researched for Anupam","status":"In progress","started":"2026-11-16","link":""},
     {"id":"website","name":"BTM Website","about":"Redesign of the BTM Financial website","status":"Live","started":"2026-11-18","link":"https://btm-financial-website.vercel.app"},
     {"id":"outsourcing","name":"Outsourcing site","about":"Redesign of the BTM Outsourcing website, same content","status":"Live","started":"2026-11-21","link":"https://btm-outsourcing-website.vercel.app"},
     {"id":"linkedin","name":"LinkedIn Studio","about":"LinkedIn content for BTM, BTM Outsourcing, Anupam and Deepak, with team approval","status":"Live","started":"2026-12-07","link":"https://btm-linkedin-studio.vercel.app"},
@@ -18,6 +18,7 @@ window.TRACKER = {
   "next": [
     {"p":"outreach","t":"Client emails: the rest of the client list","s":"progress"},
     {"p":"website","t":"Website reviews with Nitin and Ashish, and feedback to the vendor","s":"progress"},
+    {"p":"poc","t":"Finish the Staffing POC for Anupam (not delivered yet)","s":"progress"},
     {"p":"it","t":"Upload the Growth Desk and HR app folders from the old PC","s":"progress"},
     {"p":"hr","t":"Go live: Azure test site, real services and a security test","s":"planned"},
     {"p":"linkedin","t":"Approve and schedule January posts for BTM, BTM Outsourcing and Anupam","s":"progress"},
