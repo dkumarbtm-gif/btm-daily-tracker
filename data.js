@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-18 00:04",
+  "updated": "2026-12-19 00:06",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -13,6 +13,7 @@ window.TRACKER = {
     {"id":"linkedin","name":"LinkedIn Studio","about":"LinkedIn content for BTM, BTM Outsourcing, Anupam and Deepak, with team approval","status":"Live","started":"2026-12-07","link":"https://btm-linkedin-studio.vercel.app"},
     {"id":"hr","name":"HR system","about":"BTM Hire: hiring system with AI video interviews","status":"Built, not live","started":"2026-12-09","link":""},
     {"id":"films","name":"Films","about":"Explainer videos for Growth Desk, the HR system and LinkedIn Studio","status":"Done","started":"2026-12-03","link":""},
+    {"id":"teamlog","name":"BTM Team Log","about":"Daily work log for the BTM team, with Microsoft sign-in and team dashboards","status":"Live","started":"2026-12-17","link":"https://dkumarbtm-gif.github.io/btm-team-log/"},
     {"id":"it","name":"IT setup","about":"Computer setup, tools and the move to the new Mac","status":"In progress","started":"2026-11-05","link":""}
   ],
   "next": [
@@ -176,7 +177,16 @@ window.TRACKER = {
       {"p":"growth","t":"Set up the full Sales Desk on the Mac","s":"done"},
       {"p":"growth","t":"Reviewed Apollo plan and credit usage","s":"done"},
       {"p":"website","t":"Reviewed the BTM Financial website","s":"done"},
-      {"p":"it","t":"Moved more project files to the Mac; tracker now updates nightly","s":"done"}
+      {"p":"it","t":"Moved more project files to the Mac; tracker now updates nightly","s":"done"},
+      {"p":"teamlog","t":"Started the BTM Team Log for the team's daily tasks","s":"done"},
+      {"p":"growth","t":"Researched The Mangione Group ahead of a call","s":"done"}
+    ]},
+    { "date": "2026-12-18", "items": [
+      {"p":"teamlog","t":"Team Log live with Microsoft sign-in, teams and dashboards","s":"done"},
+      {"p":"teamlog","t":"Team Log guide video on YouTube, shown after sign-in","s":"done"},
+      {"p":"linkedin","t":"Reviewed a LinkedIn post on digital transformation","s":"done"},
+      {"p":"growth","t":"Drafted an update on putting the Sales Desk online","s":"progress"},
+      {"p":"it","t":"Moved more Sales Desk files from the old PC","s":"progress"}
     ]}
   ]
 };
