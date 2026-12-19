@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-19 00:06",
+  "updated": "2026-12-20 00:08",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -186,7 +186,12 @@ window.TRACKER = {
       {"p":"teamlog","t":"Team Log guide video on YouTube, shown after sign-in","s":"done"},
       {"p":"linkedin","t":"Reviewed a LinkedIn post on digital transformation","s":"done"},
       {"p":"growth","t":"Drafted an update on putting the Sales Desk online","s":"progress"},
-      {"p":"it","t":"Moved more Sales Desk files from the old PC","s":"progress"}
+      {"p":"it","t":"Moved more Sales Desk files from the old PC","s":"progress"},
+      {"p":"hr","t":"Ran the HR system on the new Mac","s":"done"}
+    ]},
+    { "date": "2026-12-19", "items": [
+      {"p":"outreach","t":"Sending emails to clients","s":"progress"},
+      {"p":"outreach","t":"Client email report: sent, bounced and replies, for Raj","s":"done"}
     ]}
   ]
 };
