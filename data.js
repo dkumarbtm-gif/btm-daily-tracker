@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-20 00:08",
+  "updated": "2026-12-21 00:06",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -192,6 +192,13 @@ window.TRACKER = {
     { "date": "2026-12-19", "items": [
       {"p":"outreach","t":"Sending emails to clients","s":"progress"},
       {"p":"outreach","t":"Client email report: sent, bounced and replies, for Raj","s":"done"}
+    ]},
+    { "date": "2026-12-20", "items": [
+      {"p":"outreach","t":"Drafted the client email report for Raj, Anupam in copy","s":"done"},
+      {"p":"growth","t":"Apollo licence update for Anupam","s":"done"},
+      {"p":"it","t":"Moved more Sales Desk files from the old PC","s":"progress"},
+      {"p":"growth","t":"Checked the Sales Desk back desk on the Mac","s":"done"},
+      {"p":"email","t":"Christmas greeting card for BTM employees","s":"progress"}
     ]}
   ]
 };
