@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-21 00:06",
+  "updated": "2026-12-22 00:05",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -198,7 +198,14 @@ window.TRACKER = {
       {"p":"growth","t":"Apollo licence update for Anupam","s":"done"},
       {"p":"it","t":"Moved more Sales Desk files from the old PC","s":"progress"},
       {"p":"growth","t":"Checked the Sales Desk back desk on the Mac","s":"done"},
-      {"p":"email","t":"Christmas greeting card for BTM employees","s":"progress"}
+      {"p":"email","t":"Christmas greeting card for BTM employees","s":"progress"},
+      {"p":"growth","t":"Researched Santander Bank","s":"done"}
+    ]},
+    { "date": "2026-12-21", "items": [
+      {"p":"website","t":"New images for the BTM Financial website, from Pinterest references","s":"progress"},
+      {"p":"growth","t":"Prospect research on LinkedIn: OceanFirst and Bank of New Hampshire","s":"done"},
+      {"p":"growth","t":"Researched competitor Acuity Analytics","s":"done"},
+      {"p":"growth","t":"Desktop app icon for the Sales Desk","s":"done"}
     ]}
   ]
 };
