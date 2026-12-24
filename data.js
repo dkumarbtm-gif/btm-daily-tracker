@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-24 00:05",
+  "updated": "2026-12-24 10:36",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -27,7 +27,9 @@ window.TRACKER = {
     {"p":"films","t":"Fix the full Growth Desk film (first-person lines and two wrong lines)","s":"planned"},
     {"p":"email","t":"Greetings page hosted on the BTM site","s":"waiting","who":"Prashant"},
     {"p":"growth","t":"Holiday video, once the asset file arrives","s":"waiting","who":"Asset file"},
-    {"p":"it","t":"Make Academy and Email Studio run on the Mac","s":"planned"}
+    {"p":"it","t":"Make Academy and Email Studio run on the Mac","s":"planned"},
+    {"p":"growth","t":"Call with Anupam and Saima on Santander Bank, 24 Dec","s":"planned"},
+    {"p":"teamlog","t":"Publish the Team Log task overview","s":"progress"}
   ],
   "days": [
     { "date": "2026-11-05", "items": [
@@ -215,7 +217,15 @@ window.TRACKER = {
     { "date": "2026-12-23", "items": [
       {"p":"website","t":"New photos live on the BTM Financial website redesign","s":"done"},
       {"p":"outreach","t":"Updated the client email list and drafted the update for Raj","s":"done"},
-      {"p":"growth","t":"Researched Santander Bank contacts and drafted a brief for Anupam","s":"done"}
+      {"p":"growth","t":"Researched Santander Bank contacts and drafted a brief for Anupam","s":"done"},
+      {"p":"website","t":"Reviewed the vendor's BTM Financial website","s":"done"}
+    ]},
+    { "date": "2026-12-24", "items": [
+      {"p":"growth","t":"Sent Anupam the Santander Bank brief and set up a call","s":"done"},
+      {"p":"hr","t":"Got the HR system ready for go-live","s":"done"},
+      {"p":"growth","t":"Easier-to-use Sales Desk design, ready to review","s":"progress"},
+      {"p":"growth","t":"Daily backup for the Sales Desk","s":"done"},
+      {"p":"teamlog","t":"Task overview by department for the Team Log","s":"progress"}
     ]}
   ]
 };
