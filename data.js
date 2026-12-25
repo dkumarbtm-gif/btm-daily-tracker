@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-24 10:36",
+  "updated": "2026-12-25 12:42",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -225,7 +225,8 @@ window.TRACKER = {
       {"p":"hr","t":"Got the HR system ready for go-live","s":"done"},
       {"p":"growth","t":"Easier-to-use Sales Desk design, ready to review","s":"progress"},
       {"p":"growth","t":"Daily backup for the Sales Desk","s":"done"},
-      {"p":"teamlog","t":"Task overview by department for the Team Log","s":"progress"}
+      {"p":"teamlog","t":"Task overview by department for the Team Log","s":"progress"},
+      {"p":"hr","t":"Resume search and candidate matching from job portals","s":"progress"}
     ]}
   ]
 };
