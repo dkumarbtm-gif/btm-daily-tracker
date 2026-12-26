@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-25 12:42",
+  "updated": "2026-12-26 10:36",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -28,8 +28,7 @@ window.TRACKER = {
     {"p":"email","t":"Greetings page hosted on the BTM site","s":"waiting","who":"Prashant"},
     {"p":"growth","t":"Holiday video, once the asset file arrives","s":"waiting","who":"Asset file"},
     {"p":"it","t":"Make Academy and Email Studio run on the Mac","s":"planned"},
-    {"p":"growth","t":"Call with Anupam and Saima on Santander Bank, 24 Dec","s":"planned"},
-    {"p":"teamlog","t":"Publish the Team Log task overview","s":"progress"}
+    {"p":"growth","t":"Call with Anupam and Saima on Santander Bank, 24 Dec","s":"planned"}
   ],
   "days": [
     { "date": "2026-11-05", "items": [
@@ -227,6 +226,14 @@ window.TRACKER = {
       {"p":"growth","t":"Daily backup for the Sales Desk","s":"done"},
       {"p":"teamlog","t":"Task overview by department for the Team Log","s":"progress"},
       {"p":"hr","t":"Resume search and candidate matching from job portals","s":"progress"}
+    ]},
+    { "date": "2026-12-25", "items": [
+      {"p":"poc","t":"Updated the Staffing POC slides with a new January plan","s":"done"},
+      {"p":"poc","t":"Shortlisted 20 staffing firms and drafted messages for the POC","s":"done"}
+    ]},
+    { "date": "2026-12-26", "items": [
+      {"p":"teamlog","t":"Task overview and department summaries live in the Team Log","s":"done"},
+      {"p":"poc","t":"Updated the Staffing POC slides: ask staffing firms first","s":"done"}
     ]}
   ]
 };
