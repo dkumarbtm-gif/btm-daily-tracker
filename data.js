@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-29 12:16",
+  "updated": "2026-12-30 10:35",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -241,6 +241,17 @@ window.TRACKER = {
       {"p":"poc","t":"Found contact emails for the POC staffing firms","s":"done"},
       {"p":"poc","t":"Built a job and CV matching demo for Anupam","s":"done"},
       {"p":"website","t":"Tablet photo fix live on the BTM Financial website redesign","s":"done"}
+    ]},
+    { "date": "2026-12-29", "items": [
+      {"p":"poc","t":"Built a working job portal prototype to show Anupam","s":"done"},
+      {"p":"poc","t":"Researched job sites and staffing agencies for the POC","s":"done"},
+      {"p":"poc","t":"Updated the Staffing POC slides, report and video for Anupam","s":"done"},
+      {"p":"outreach","t":"Planned a LinkedIn outreach app for BTM","s":"done"}
+    ]},
+    { "date": "2026-12-30", "items": [
+      {"p":"outreach","t":"Built the BTM Outreach app for LinkedIn conversations","s":"done"},
+      {"p":"growth","t":"Added Anupam's LinkedIn network and a 3D map to the Sales Desk","s":"done"},
+      {"p":"hr","t":"Testing the HR system and its AI interview costs","s":"progress"}
     ]}
   ]
 };
