@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-30 10:35",
+  "updated": "2026-12-31 10:36",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
@@ -251,7 +251,13 @@ window.TRACKER = {
     { "date": "2026-12-30", "items": [
       {"p":"outreach","t":"Built the BTM Outreach app for LinkedIn conversations","s":"done"},
       {"p":"growth","t":"Added Anupam's LinkedIn network and a 3D map to the Sales Desk","s":"done"},
-      {"p":"hr","t":"Testing the HR system and its AI interview costs","s":"progress"}
+      {"p":"hr","t":"Testing the HR system and its AI interview costs","s":"progress"},
+      {"p":"hr","t":"New dashboard and email designs, and candidate records, for the HR system","s":"done"},
+      {"p":"hr","t":"Compared the HR system with JusRecruit and added missing features","s":"done"}
+    ]},
+    { "date": "2026-12-31", "items": [
+      {"p":"hr","t":"Live voice conversations for the HR system AI interviews","s":"progress"},
+      {"p":"hr","t":"Staffing agency pages for the HR system","s":"progress"}
     ]}
   ]
 };
