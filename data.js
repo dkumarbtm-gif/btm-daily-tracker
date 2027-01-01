@@ -2,7 +2,7 @@
 // and changes "updated". Status: done, progress, planned, waiting.
 window.TRACKER = {
   "person": {"name":"Deepak Kumar","initials":"DK","role":"AI Sales Executive","company":"BTM Financial","since":"2026-11-05"},
-  "updated": "2026-12-31 10:36",
+  "updated": "2027-01-01 10:34",
   "projects": [
     {"id":"growth","name":"Growth Desk","about":"Sales app and team portal for finding and qualifying bank leads","status":"Live","started":"2026-11-05","link":"https://btm-growth-desk.vercel.app"},
     {"id":"outreach","name":"Client outreach","about":"Email waves to Anupam's client list and network, RBCC first","status":"In progress","started":"2026-12-08","link":""},
